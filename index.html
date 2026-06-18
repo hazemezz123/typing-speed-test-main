@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand-lockup">
+      <img src="./assets/images/logo-large.svg" alt="Typing Speed Test" class="logo-large">
+      <img src="./assets/images/logo-small.svg" alt="Typing Speed Test" class="logo-small">
+      <p class="brand-tagline">Type as fast as you can in 60 seconds</p>
+    </div>
+    <div class="personal-best">
+      <img src="./assets/images/icon-personal-best.svg" alt="" aria-hidden="true" class="pb-icon">
+      <div class="pb-text">
+        <span class="pb-label">Personal best:</span>
+        <span class="pb-value"><span class="pb-wpm">0</span> WPM</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="chrome-row">
+      <section class="stats-bar" aria-label="Live typing stats">
+        <div class="stat">
+          <span class="stat-label">WPM:</span>
+          <span class="stat-value" id="wpm">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Accuracy:</span>
+          <span class="stat-value" id="accuracy">100%</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time:</span>
+          <span class="stat-value" id="time">0:60</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Test settings">
+        <div class="control-group difficulty-group">
+          <span class="control-label">Difficulty:</span>
+          <div class="dropdown" id="difficulty-dropdown">
+            <button class="dropdown-toggle" id="difficulty-toggle" aria-haspopup="listbox" aria-expanded="false">
+              <span class="dropdown-value" id="difficulty-value">Easy</span>
+              <img src="./assets/images/icon-down-arrow.svg" alt="" class="dropdown-arrow">
+            </button>
+            <ul class="dropdown-menu" id="difficulty-menu" role="listbox">
+              <li class="dropdown-item active" role="option" data-value="easy">Easy</li>
+              <li class="dropdown-item" role="option" data-value="medium">Medium</li>
+              <li class="dropdown-item" role="option" data-value="hard">Hard</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="control-group mode-group">
+          <span class="control-label">Mode:</span>
+          <div class="mode-buttons">
+            <button class="mode-btn active" data-mode="timed">Timed (60s)</button>
+            <button class="mode-btn" data-mode="passage">Passage</button>
+          </div>
+        </div>
+
+        <button class="restart-btn" id="restart-btn" aria-label="Restart test">
+          <img src="./assets/images/icon-restart.svg" alt="" aria-hidden="true">
+        </button>
+      </section>
+    </div>
+
+    <section class="typing-area" id="typing-area">
+      <div class="passage-container" id="passage-container" tabindex="-1">
+        <div class="passage-text" id="passage-text"></div>
+      </div>
+
+      <div class="start-overlay" id="start-overlay">
+        <button class="start-btn" id="start-btn">Start Typing Test</button>
+        <p class="start-hint">Or click the text and start typing</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="results-overlay" id="results-overlay" hidden>
+    <div class="results-card">
+      <div class="results-header">
+        <img src="./assets/images/icon-completed.svg" alt="Completed" class="results-icon" id="results-icon">
+        <div class="results-title-group">
+          <h2 class="results-title" id="results-title">Test Complete!</h2>
+          <p class="results-subtitle" id="results-subtitle">Solid run. Keep pushing to beat your high score.</p>
+        </div>
+      </div>
+
+      <div class="results-stats">
+        <div class="result-stat">
+          <span class="result-stat-label">WPM</span>
+          <span class="result-stat-value" id="result-wpm">0</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Accuracy</span>
+          <span class="result-stat-value" id="result-accuracy">0%</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat-label">Characters</span>
+          <span class="result-stat-value" id="result-characters">0/0</span>
+        </div>
+      </div>
+
+      <button class="go-again-btn" id="go-again-btn">Go Again</button>
+    </div>
+
+    <div class="confetti-container" id="confetti-container"></div>
+  </section>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
